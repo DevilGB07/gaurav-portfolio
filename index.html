@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaurav Bhagwat | Aspiring Data Scientist</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Custom Cursor & Loader -->
+    <div id="preloader">
+        <div class="loader-spinner"></div>
+    </div>
+    <div id="cursor-glow"></div>
+
+    <!-- Background 3D Canvas -->
+    <canvas id="canvas-3d"></canvas>
+
+    <!-- Navigation -->
+    <header class="navbar glass">
+        <div class="nav-brand">
+            <i class="fa-solid fa-code-branch glow-purple"></i>
+            <span>Gaurav.</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#about" class="hover-underline">About</a>
+            <a href="#projects" class="hover-underline">Projects</a>
+            <a href="#data-viz" class="hover-underline">Dashboard</a>
+            <a href="#experience" class="hover-underline">Experience</a>
+            <a href="#contact" class="hover-underline">Contact</a>
+        </nav>
+        <div class="nav-controls">
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <a href="Gaurav_Bhagwat_Resume.pdf" download="Gaurav_Bhagwat_Resume.pdf"
+                class="btn primary-btn glass-btn">Resume <i class="fa-solid fa-download"></i></a>
+        </div>
+        <!-- Mobile menu toggle -->
+        <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section id="hero" class="full-screen">
+            <div class="hero-content fade-up">
+                <p class="greeting">Hello, I am <span class="glow-cyan">Gaurav Bhagwat</span></p>
+                <h1 class="hero-title">Aspiring Data Scientist</h1>
+                <h2 class="typing-container">
+                    > <span id="typed-text"></span><span class="cursor">_</span>
+                </h2>
+                <div class="hero-actions mt-2">
+                    <a href="#projects" class="btn primary-btn glass-btn">View Projects</a>
+                    <a href="#data-viz" class="btn secondary-btn ghost-btn">Explore Visualizations</a>
+                </div>
+            </div>
+            <div class="scroll-indicator fade-up">
+                <div class="mouse">
+                    <div class="wheel"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About Section -->
+        <section id="about" class="section">
+            <div class="container fade-up">
+                <h2 class="section-heading">01. <span class="glow-purple">About Me</span></h2>
+                <div class="about-grid">
+                    <div class="about-text glass card">
+                        <p>I'm an Engineering student specializing in Electronics & Telecommunication (E&TC) currently
+                            based in Nashik, India. I am highly passionate about extracting actionable insights from raw
+                            data, building intelligent models, and solving real-world challenges through technology.</p>
+                        <p class="mt-2">My core focus lies at the intersection of Hardware (IoT) and Software (Machine
+                            Learning, Mobile Dev), allowing me to design end-to-end data-driven systems.</p>
+                        <div class="about-stats mt-2">
+                            <div class="stat"><span class="glow-cyan number">10+</span><span
+                                    class="label">Projects</span></div>
+                            <div class="stat"><span class="glow-purple number">02</span><span
+                                    class="label">Internships</span></div>
+                            <div class="stat"><span class="glow-blue number">01</span><span
+                                    class="label">Hackathon</span></div>
+                        </div>
+                    </div>
+                    <div class="about-skills glass card">
+                        <h3><i class="fa-solid fa-microchip"></i> Technical Arsenal</h3>
+                        <div class="skill-bar-container">
+                            <div class="skill-info"><span>Python</span><span>90%</span></div>
+                            <div class="skill-bar">
+                                <div class="fill python" data-width="90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-container">
+                            <div class="skill-info"><span>Data Visualization (PowerBI/Tableau)</span><span>85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="fill dataviz" data-width="85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-container">
+                            <div class="skill-info"><span>Android / Java</span><span>80%</span></div>
+                            <div class="skill-bar">
+                                <div class="fill android" data-width="80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-container">
+                            <div class="skill-info"><span>MATLAB / Simulink</span><span>75%</span></div>
+                            <div class="skill-bar">
+                                <div class="fill matlab" data-width="75%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-tools mt-2">
+                            <span class="tool-badge">Excel</span><span class="tool-badge">Arduino IDE</span><span
+                                class="tool-badge">GitHub</span><span class="tool-badge">SQL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Projects Section -->
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="projects-header fade-up">
+                    <h2 class="section-heading">02. <span class="glow-cyan">Deployments</span></h2>
+                    <!-- Filtering -->
+                    <div class="filter-controls">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="ml">Data / ML</button>
+                        <button class="filter-btn" data-filter="iot">IoT</button>
+                        <button class="filter-btn" data-filter="web">Web / App</button>
+                    </div>
+                </div>
+
+                <div class="projects-grid">
+
+                    <!-- App Project -->
+                    <div class="project-card glass hover-3d-tilt fade-up" data-category="web">
+                        <div class="project-content">
+                            <div class="project-top">
+                                <i class="fa-solid fa-leaf folder-icon glow-green"></i>
+                                <div class="project-links">
+                                    <a href="https://github.com/DevilGB07/agri-sense-farmmate" target="_blank"><i
+                                            class="fa-brands fa-github"></i></a>
+                                </div>
+                            </div>
+                            <h3>Agri Sense Farmmate</h3>
+                            <p>Mobile application assisting farmers with real-time agricultural information. Focused on
+                                streamlined UI and practical real-world data delivery.</p>
+                            <div class="tech-tags"><span>Android</span><span>Java</span><span>Firebase</span></div>
+                        </div>
+                    </div>
+
+                    <!-- IoT Project -->
+                    <div class="project-card glass hover-3d-tilt fade-up delay-1" data-category="iot">
+                        <div class="project-content">
+                            <div class="project-top">
+                                <i class="fa-solid fa-cloud-sun-rain folder-icon glow-cyan"></i>
+                            </div>
+                            <h3>AirTrack IoT</h3>
+                            <p>Embedded Arduino system for measuring air quality and weather data. Integrated custom PCB
+                                design and real-time environmental sensors.</p>
+                            <div class="tech-tags"><span>Arduino</span><span>C++</span><span>IoT</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Web Project -->
+                    <div class="project-card glass hover-3d-tilt fade-up delay-2" data-category="web">
+                        <div class="project-content">
+                            <div class="project-top">
+                                <i class="fa-solid fa-list-check folder-icon glow-purple"></i>
+                            </div>
+                            <h3>Task & Workflow Tracking Web App</h3>
+                            <p>Developed a responsive web application to track tasks with multilingual support to assist
+                                in optimizing daily routines and analytics.</p>
+                            <div class="tech-tags"><span>HTML/CSS</span><span>JS</span><span>Java</span></div>
+                        </div>
+                    </div>
+
+                    <!-- App/Hackathon Project -->
+                    <div class="project-card glass hover-3d-tilt fade-up" data-category="web">
+                        <div class="project-content">
+                            <div class="project-top">
+                                <i class="fa-solid fa-shield-halved folder-icon glow-red"></i>
+                            </div>
+                            <h3>Tourist Safety Network (SIH 2025)</h3>
+                            <p>Co-developed an SOS safety app for tourists during Smart India Hackathon. Reached the
+                                next round based on rapid innovation and execution speed.</p>
+                            <div class="tech-tags"><span>Android</span><span>GPS Mapping</span></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Data Visualization Dashboard -->
+        <section id="data-viz" class="section">
+            <div class="container fade-up">
+                <h2 class="section-heading">03. <span class="glow-blue">Live Insights</span></h2>
+                <div class="dashboard-preview glass card">
+                    <div class="dashboard-header border-b">
+                        <div class="window-controls"><span class="dot red"></span><span class="dot yellow"></span><span
+                                class="dot green"></span></div>
+                        <span class="dash-title">GitHub Activity Analytics</span>
+                        <div class="dash-tabs"><span class="active">Commits</span><span>PRs</span></div>
+                    </div>
+                    <div class="dashboard-body">
+                        <!-- Chart.js Canvas -->
+                        <div class="chart-container">
+                            <canvas id="analyticsChart"></canvas>
+                        </div>
+                        <div class="chart-stats border-l">
+                            <div class="stat-box">
+                                <span class="label">Total Commits</span>
+                                <span class="value glow-cyan">342</span>
+                                <span class="trend positive"><i class="fa-solid fa-arrow-trend-up"></i> 12%</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="label">Code Quality</span>
+                                <span class="value glow-purple">A+</span>
+                                <span class="trend neutral">-</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="label">Active Days</span>
+                                <span class="value glow-green">89</span>
+                                <span class="trend positive"><i class="fa-solid fa-arrow-trend-up"></i> 5%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Experience Timeline -->
+        <section id="experience" class="section">
+            <div class="container fade-up">
+                <h2 class="section-heading">04. <span class="glow-orange">Experience logs</span></h2>
+                <div class="timeline">
+
+                    <div class="timeline-row glass">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-date">Jan 2026 – Feb 2026</div>
+                        <div class="timeline-details">
+                            <h3>Intern <span class="glow-cyan">@ Dooth Transmission</span></h3>
+                            <p>Analyzed real-time industrial electrical power transmission systems. Gained hands-on
+                                experience tracking power distribution metrics and evaluating maintenance process data
+                                for enhanced output stability.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-row glass">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-date">Jan 2025</div>
+                        <div class="timeline-details">
+                            <h3>Data Visualization Analyst <span class="glow-purple">@ TCS (Forage)</span></h3>
+                            <p>Selected specific visual variables to construct precise, compelling dashboards. Developed
+                                advanced data storytelling skills, uncovering hard-to-find insights and presenting them
+                                efficiently to stakeholders.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-row glass">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-date">Jan 2025</div>
+                        <div class="timeline-details">
+                            <h3>Cybersecurity Analyst <span class="glow-green">@ TCS (Forage)</span></h3>
+                            <p>Synthesized IAM fundamentals to structure security strategy designs. Studied
+                                cybersecurity risk factors to maintain absolute business continuity during attacks.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Contact Section -->
+        <section id="contact" class="section full-screen-min">
+            <div class="container fade-up text-center mx-auto" style="max-width: 800px;">
+                <h2 class="section-heading justify-center">05. <span class="glow-cyan">Initialize Connection</span></h2>
+                <p class="contact-subtitle mt-2">My inbox is always open. Whether you have a challenging data problem or
+                    an exciting opportunity, I'll try my best to analyze it and get back to you!</p>
+
+                <form class="contact-form glass mt-2" onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Name required" required class="glass-input">
+                        <input type="email" id="email" placeholder="Email required" required class="glass-input">
+                    </div>
+                    <input type="text" id="subject" placeholder="Subject block" required class="glass-input">
+                    <textarea id="message" rows="5" placeholder="print('Your message here...')" required
+                        class="glass-input"></textarea>
+                    <button type="submit" class="btn primary-btn glass-btn submit-btn w-full">Transmit Data</button>
+                </form>
+
+                <div class="social-links mt-2">
+                    <a href="https://github.com/DevilGB07" target="_blank" aria-label="GitHub"><i
+                            class="fa-brands fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/gaurav-bhagwat07" target="_blank" aria-label="LinkedIn"><i
+                            class="fa-brands fa-linkedin"></i></a>
+                    <a href="mailto:gauravbhagwat6@gmail.com" aria-label="Email"><i
+                            class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass border-t">
+        <div class="container text-center">
+            <p>Built with <i class="fa-solid fa-brain glow-purple"></i> by Gaurav Bhagwat &copy; 2026</p>
+            <p class="version-tag">DataScience.v2.0.0</p>
+        </div>
+    </footer>
+
+    <!-- CDNs for Animations & Visuals -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
