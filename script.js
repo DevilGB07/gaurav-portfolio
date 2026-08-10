@@ -201,7 +201,6 @@ VanillaTilt.init(document.querySelectorAll(".hover-3d-tilt"), {
 
 // 8. Project Filtering Logic
 const filterBtns = document.querySelectorAll('.filter-btn');
-const projectCards = document.querySelectorAll('.project-card');
 
 filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -211,7 +210,10 @@ filterBtns.forEach(btn => {
 
         const filterVal = btn.getAttribute('data-filter');
 
-        projectCards.forEach(card => {
+        // Re-query cards to include dynamic ones
+        const allProjectCards = document.querySelectorAll('.project-card');
+
+        allProjectCards.forEach(card => {
             if(filterVal === 'all' || card.getAttribute('data-category') === filterVal) {
                 card.classList.remove('hide');
                 gsap.fromTo(card, {scale: 0.8, opacity: 0}, {scale: 1, opacity: 1, duration: 0.4});
@@ -280,3 +282,109 @@ const updateChartTheme = (theme) => {
     analyticsChart.options.scales.y.grid.color = gridColor;
     analyticsChart.update();
 };
+
+// 10. Fetch Projects from Google Sheets
+const fetchProjectsFromSheets = async () => {
+    const sheetId = '1Ah4wGXfZ13EKx311LzuGXBE_KO_bThCwKQO519xyUXM';
+    const csvUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv`;
+
+    try {
+        const response = await fetch(csvUrl);
+        const csvText = await response.text();
+        
+        Papa.parse(csvText, {
+            header: true,
+            skipEmptyLines: true,
+            complete: function(results) {
+                renderProjects(results.data);
+            }
+        });
+    } catch (error) {
+        console.error("Error fetching projects:", error);
+    }
+};
+
+const renderProjects = (projects) => {
+    const projectsGrid = document.querySelector('.projects-grid');
+    if(!projectsGrid) return;
+
+    const fragment = document.createDocumentFragment();
+
+    projects.forEach((proj, index) => {
+        if(!proj.Title) return;
+        
+        const delayClass = index % 3 === 1 ? 'delay-1' : (index % 3 === 2 ? 'delay-2' : '');
+        
+        const card = document.createElement('div');
+        card.className = `project-card glass hover-3d-tilt fade-up ${delayClass}`;
+        card.setAttribute('data-category', proj.Category || 'ml');
+        
+        let tagsHtml = '';
+        if(proj.Tags) {
+            const tags = proj.Tags.split(',').map(t => t.trim());
+            tagsHtml = tags.map(t => `<span>${t}</span>`).join('');
+        }
+
+        let linkHtml = '';
+        if(proj.Link) {
+            linkHtml = `
+                <div class="project-links">
+                    <a href="${proj.Link}" target="_blank"><i class="fa-brands fa-github"></i></a>
+                </div>
+            `;
+        }
+
+        const colors = ['glow-cyan', 'glow-purple', 'glow-green', 'glow-orange'];
+        const color = colors[index % colors.length];
+        const iconClass = proj.Icon || 'fa-folder';
+
+        card.innerHTML = `
+            <div class="project-content">
+                <div class="project-top">
+                    <i class="fa-solid ${iconClass} folder-icon ${color}"></i>
+                    ${linkHtml}
+                </div>
+                <h3>${proj.Title}</h3>
+                <p>${proj.Description}</p>
+                <div class="tech-tags">${tagsHtml}</div>
+            </div>
+        `;
+        
+        VanillaTilt.init(card, {
+            max: 12,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.15,
+            perspective: 1000
+        });
+        
+        fragment.appendChild(card);
+    });
+    
+    projectsGrid.insertBefore(fragment, projectsGrid.firstChild);
+    
+    setTimeout(() => {
+        const newCards = document.querySelectorAll('.project-card.fade-up:not(.scroll-triggered)');
+        newCards.forEach(el => {
+            el.classList.add('scroll-triggered');
+            let delayVal = 0;
+            if(el.classList.contains('delay-1')) delayVal = 0.2;
+            if(el.classList.contains('delay-2')) delayVal = 0.4;
+            
+            gsap.fromTo(el, 
+                { opacity: 0, y: 50 },
+                {
+                    opacity: 1, y: 0, duration: 0.8, ease: "power2.out", delay: delayVal,
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    }
+                }
+            );
+        });
+        ScrollTrigger.refresh();
+    }, 100);
+};
+
+window.addEventListener('DOMContentLoaded', fetchProjectsFromSheets);

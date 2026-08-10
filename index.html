@@ -44,8 +44,8 @@
             <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
                 <i class="fa-solid fa-moon"></i>
             </button>
-            <a href="Gaurav_Bhagwat_Resume.pdf" download="Gaurav_Bhagwat_Resume.pdf"
-                class="btn primary-btn glass-btn">Resume <i class="fa-solid fa-download"></i></a>
+            <a href="https://drive.google.com/file/d/1_FTLFBL4u86_4DYtKhP8FNPNZgNyqUlT/view?usp=sharing" target="_blank"
+                class="btn primary-btn glass-btn">Resume <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
         </div>
         <!-- Mobile menu toggle -->
         <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
@@ -101,27 +101,26 @@
                             </div>
                         </div>
                         <div class="skill-bar-container">
-                            <div class="skill-info"><span>Data Visualization (PowerBI/Tableau)</span><span>85%</span>
+                            <div class="skill-info"><span>SQL</span><span>85%</span>
                             </div>
                             <div class="skill-bar">
                                 <div class="fill dataviz" data-width="85%"></div>
                             </div>
                         </div>
                         <div class="skill-bar-container">
-                            <div class="skill-info"><span>Android / Java</span><span>80%</span></div>
+                            <div class="skill-info"><span>Power BI & Tableau</span><span>85%</span></div>
                             <div class="skill-bar">
-                                <div class="fill android" data-width="80%"></div>
+                                <div class="fill android" data-width="85%"></div>
                             </div>
                         </div>
                         <div class="skill-bar-container">
-                            <div class="skill-info"><span>MATLAB / Simulink</span><span>75%</span></div>
+                            <div class="skill-info"><span>Advanced Excel</span><span>80%</span></div>
                             <div class="skill-bar">
-                                <div class="fill matlab" data-width="75%"></div>
+                                <div class="fill matlab" data-width="80%"></div>
                             </div>
                         </div>
                         <div class="skill-tools mt-2">
-                            <span class="tool-badge">Excel</span><span class="tool-badge">Arduino IDE</span><span
-                                class="tool-badge">GitHub</span><span class="tool-badge">SQL</span>
+                            <span class="tool-badge">Pandas</span><span class="tool-badge">NumPy</span><span class="tool-badge">Power Query</span><span class="tool-badge">CTEs</span><span class="tool-badge">Window Functions</span>
                         </div>
                     </div>
                 </div>
@@ -143,6 +142,7 @@
                 </div>
 
                 <div class="projects-grid">
+                    <!-- Dynamic Projects from Google Sheets will be injected here -->
 
                     <!-- App Project -->
                     <div class="project-card glass hover-3d-tilt fade-up" data-category="web">
@@ -250,6 +250,15 @@
 
                     <div class="timeline-row glass">
                         <div class="timeline-marker"></div>
+                        <div class="timeline-date">Present</div>
+                        <div class="timeline-details">
+                            <h3>Data Analytics Trainee <span class="glow-purple">@ IT Vedant</span></h3>
+                            <p>Completed hands-on training in Advanced Excel, SQL, Power BI, Tableau, and Python. Developed multiple dashboards and published end-to-end data analytics projects to GitHub.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-row glass">
+                        <div class="timeline-marker"></div>
                         <div class="timeline-date">Jan 2026 – Feb 2026</div>
                         <div class="timeline-details">
                             <h3>Intern <span class="glow-cyan">@ Dooth Transmission</span></h3>
@@ -291,13 +300,14 @@
                 <p class="contact-subtitle mt-2">My inbox is always open. Whether you have a challenging data problem or
                     an exciting opportunity, I'll try my best to analyze it and get back to you!</p>
 
-                <form class="contact-form glass mt-2" onsubmit="event.preventDefault();">
+                <form action="https://api.web3forms.com/submit" method="POST" class="contact-form glass mt-2">
+                    <input type="hidden" name="access_key" value="756622bb-9f7f-461e-afa0-f197376e8497">
                     <div class="form-group">
-                        <input type="text" id="name" placeholder="Name required" required class="glass-input">
-                        <input type="email" id="email" placeholder="Email required" required class="glass-input">
+                        <input type="text" name="name" id="name" placeholder="Name required" required class="glass-input">
+                        <input type="email" name="email" id="email" placeholder="Email required" required class="glass-input">
                     </div>
-                    <input type="text" id="subject" placeholder="Subject block" required class="glass-input">
-                    <textarea id="message" rows="5" placeholder="print('Your message here...')" required
+                    <input type="text" name="subject" id="subject" placeholder="Subject block" required class="glass-input">
+                    <textarea name="message" id="message" rows="5" placeholder="print('Your message here...')" required
                         class="glass-input"></textarea>
                     <button type="submit" class="btn primary-btn glass-btn submit-btn w-full">Transmit Data</button>
                 </form>
@@ -327,6 +337,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 
     <script src="script.js"></script>
 </body>
